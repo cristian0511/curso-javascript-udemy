@@ -1,0 +1,43 @@
+//map sirve para recorrer un array y modificar sus elementos, devuelve un nuevo array con los elementos modificados
+//map recibe una función como argumento, esa función se ejecuta por cada elemento del array y recibe como argumento el elemento actual, el índice y el array completo
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+    <body>
+        <script type="text/javascript">
+            pelicula1= {titulo: "La monja",anio: 2018, valoracion:4}
+            pelicula2= {titulo: "El conjuro",anio: 2013, valoracion:5}
+            pelicula3= {titulo: "Annabelle",anio: 2014, valoracion:3}
+            pelicula4= {titulo: "It",anio: 2017, valoracion:4}
+            pelicula5= {titulo: "El exorcista",anio: 1973, valoracion:5}
+            
+            peliculas=[pelicula1,pelicula2,pelicula3,pelicula4,pelicula5]
+            
+            //ahora utilizaremos la funcion Map pero esta funcion nos va a devolver un nuevo objeto con las mismas propiedades que el objeto original pero con la propiedad valoracion modificada, es decir, si la valoracion es mayor o igual a 5 le sumamos 1 a la valoracion, si no le sumamos 0 a la valoracion, es decir, no modificamos la valoracion
+            let nuevoObjeto= ({valoracion})=> {
+                valoracion >=5 ? valoracion+=1 : valoracion+=0
+                let objeto ={}
+                objeto["valoracion"]= valoracion
+                return objeto
+            }
+            let miNuevaValoracion = peliculas.map(nuevoObjeto) //<-- aqui estamos utilizando la funcion map para recorrer el array de peliculas y modificar la propiedad valoracion de cada pelicula, devolviendo un nuevo array con las nuevas valoraciones
+            console.log(peliculas) //<-- aqui estamos imprimiendo el array original de peliculas, cada elemento del array es un objeto con las propiedades titulo, anio y valoracion, la propiedad valoracion no ha sido modificada 
+            console.log(miNuevaValoracion) //<-- aqui estamos imprimiendo el nuevo array con las nuevas valoraciones, cada elemento del nuevo array es un objeto con la propiedad valoracion modificada, es decir, si la valoracion es mayor o igual a 5 le sumamos 1 a la valoracion, si no le sumamos 0 a la valoracion, es decir, no modificamos la valoracion
+
+            //ahora la valoracion "reduce" nos va aayudar mediante el uso de una funcion a cada elemento,de todos los elememtos del array, a reducirlo a un solo valor, es decir, a sumar todas las valoraciones de las peliculas y devolver el total de la suma de las valoraciones
+            //redece nesecita dos parametros, el primero es una funcion que se ejecuta por cada elemento del array y recibe como argumento el acumulador y el elemento actual, el segundo parametro es el valor inicial del acumulador
+
+            let reducirValoracion= (acumulador,{valoracion})=> acumulador + valoracion  //<-- aqui estamos desestructurando el objeto pelicula para obtener solo la propiedad valoracion y sumarla al acumulador
+            let miTotalValoracion= peliculas.reduce(reducirValoracion,0)
+            console.log(miTotalValoracion)
+
+            let sumarValoracion= ({valoracion})=> valoracion >=5 ? valoracion+=1 : valoracion+=0
+            let valorado = peliculas.map(sumarValoracion)
+            console.log(valorado)
+        </script>
+    </body>
+</html>

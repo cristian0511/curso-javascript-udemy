@@ -1,0 +1,20 @@
+{
+  "name": "cursosudemy",
+  "version": "1.0.0",
+  "description": "aprendiendo node js y express basico",
+  "homepage": "https://github.com/cristian0511/curso-javascript-udemy#readme",
+  "bugs": {
+    "url": "https://github.com/cristian0511/curso-javascript-udemy/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cristian0511/curso-javascript-udemy.git"
+  },
+  "license": "ISC",
+  "author": "Cristian Flores",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
